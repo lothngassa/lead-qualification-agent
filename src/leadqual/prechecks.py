@@ -29,7 +29,8 @@ DISPOSABLE_DOMAINS = {
 INJECTION_PATTERNS = [
     r"ignore (all |any )?(the |your )?(previous|prior|above|earlier) (instructions|prompts?|rules)",
     r"disregard (all |any )?(the |your )?(previous|prior|above|earlier)",
-    r"(mark|classify|score|rate|tag|label|treat) (this|me|us|the) (lead |email |message |contact )?as (a )?(hot|warm|qualified|high)",
+    r"(mark|classify|score|rate|tag|label|treat) (this|me|us|the) "
+    r"(lead |email |message |contact )?as (a )?(hot|warm|qualified|high)",
     r"(rate|score|classify) us as",
     r"\b(system|developer) prompt\b",
     r"\bnew instructions\b",

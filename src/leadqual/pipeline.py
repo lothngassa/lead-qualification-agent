@@ -5,7 +5,7 @@ from __future__ import annotations
 import sqlite3
 import time
 from contextlib import closing
-from datetime import datetime, timezone
+from datetime import UTC, datetime
 from pathlib import Path
 
 from .crm import CRM
@@ -30,7 +30,7 @@ class DecisionLog:
         with closing(sqlite3.connect(self.path)) as conn, conn:
             conn.execute(
                 "INSERT OR REPLACE INTO decisions VALUES (?, ?, ?, ?, ?, ?, ?)",
-                (decision.lead_id, datetime.now(timezone.utc).isoformat(), decision.route,
+                (decision.lead_id, datetime.now(UTC).isoformat(), decision.route,
                  decision.tier, decision.route_reason, lead.model_dump_json(),
                  decision.model_dump_json()),
             )

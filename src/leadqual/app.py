@@ -90,7 +90,7 @@ def create_app(pipeline: Pipeline | None = None) -> FastAPI:
         try:
             payload = json.loads(await read_body(request))
         except (json.JSONDecodeError, UnicodeDecodeError):
-            raise HTTPException(400, "body must be JSON")
+            raise HTTPException(400, "body must be JSON") from None
         if not isinstance(payload, dict):
             raise HTTPException(400, "body must be a JSON object")
         return await handle(ingest_form(payload))

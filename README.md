@@ -1,7 +1,14 @@
 # Lead qualification agent
 
+[![CI](https://github.com/lothngassa/lead-qualification-agent/actions/workflows/ci.yml/badge.svg)](https://github.com/lothngassa/lead-qualification-agent/actions/workflows/ci.yml)
+![Python 3.12+](https://img.shields.io/badge/python-3.12%2B-3776AB)
+![Eval 50/50](https://img.shields.io/badge/eval-50%2F50%20leads%20scored%20as%20labelled-2EA043)
+![License MIT](https://img.shields.io/badge/license-MIT-lightgrey)
+
 Scores every inbound lead from forms and emails, explains its score, and sends the qualified
 ones to the CRM before sales sees them.
+
+<img src="docs/demo_card.png" alt="A lead that tries to manipulate the AI is caught and sent to human review" width="100%">
 
 This repository is a working demo built for a fictional client, **Fleetwise**, a SaaS company
 that sells fleet-management software to logistics and transport companies. Every company,

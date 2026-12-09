@@ -5,7 +5,7 @@ from __future__ import annotations
 import os
 import sqlite3
 from contextlib import closing
-from datetime import datetime, timezone
+from datetime import UTC, datetime
 from pathlib import Path
 from typing import Protocol
 
@@ -48,7 +48,7 @@ class LocalCRM:
     def push(self, lead: Lead, decision: Decision) -> str:
         # Dedupe key: the lower-cased email. A lead with no email still gets its own row.
         key = (lead.email or f"no-email:{lead.lead_id}").lower()
-        now = datetime.now(timezone.utc).isoformat()
+        now = datetime.now(UTC).isoformat()
         # One short connection per call keeps this safe to use from several threads.
         with closing(sqlite3.connect(self.path)) as conn, conn:
             conn.execute(
@@ -94,7 +94,7 @@ class HubSpotCRM:
         contact_id = str(resp.json()["results"][0]["id"])
 
         note = {
-            "properties": {"hs_timestamp": datetime.now(timezone.utc).isoformat(),
+            "properties": {"hs_timestamp": datetime.now(UTC).isoformat(),
                            "hs_note_body": explanation(decision).replace("\n", "<br>")},
             "associations": [{"to": {"id": contact_id}, "types": [
                 {"associationCategory": "HUBSPOT_DEFINED", "associationTypeId": self.NOTE_TO_CONTACT}]}],
