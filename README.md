@@ -136,6 +136,11 @@ scored by the model. Full reports, with every lead and every reason, are in `eva
   Prompt version `3ad6ef0e09a7` (a hash of prompt and schema stored in every result file)
   produced all the results above.
 
+### Also as an n8n workflow
+
+The same agent runs as an n8n workflow, built from this code (same prompt, schema and rules):
+48/50 and 49/50 on the same test set with Gemini 3.8 Flash, 0 critical errors. See [n8n/](n8n/).
+
 ## Design decisions
 
 **Why a deterministic pre-check before the model.** Empty forms and obvious spam cost nothing to
@@ -240,5 +245,6 @@ src/leadqual/
   evaluation.py          agreement, confusion matrix, critical errors, latency
 eval/                    rubric, dev and test sets, labels to review, results
 tests/                   offline tests (fake backend, httpx MockTransport, FastAPI TestClient)
+n8n/                     the same agent as an n8n workflow, with its own eval
 docs/HOW_IT_WORKS_FR.md  code walkthrough (French)
 ```
