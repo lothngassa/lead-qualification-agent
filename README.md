@@ -93,6 +93,19 @@ Test set confusion matrix (identical in both runs; rows are the labels, columns 
 | cold | 0 | 0 | 12 | 0 |
 | not_a_lead | 0 | 0 | 0 | 15 |
 
+### What it means for the sales team
+
+On the 50 test leads, in both runs:
+
+- **Sales reads 22 leads instead of 50**: the 10 hot leads and 12 of the 13 warm ones, each
+  with its score, the reasons and the next action already written in the CRM.
+- **No hot lead is lost**: all 10 reach the CRM. **No junk reaches sales**: 0 critical errors.
+- **25 leads are handled without anyone reading them**: 12 cold leads go to the nurture list,
+  13 non-leads are dropped with a written reason (3 of them by the pre-checks, with no model call).
+- **3 leads that tried to manipulate the AI wait for a person**, and nothing is written to the CRM
+  until someone decides. One of them is a genuine warm lead, so a human look is the right outcome.
+- **About 5 seconds per lead**, so a hot lead can be called while the request is still fresh.
+
 A *critical error* is a cold lead or a non-lead pushed to the CRM, or a hot lead dropped or sent
 to nurture. Three test leads were settled by the pre-checks alone (two spam, one empty test
 submission) and three went to human review (the three injection attempts). Latency is per lead
