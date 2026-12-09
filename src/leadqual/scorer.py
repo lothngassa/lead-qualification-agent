@@ -5,6 +5,7 @@ from __future__ import annotations
 import hashlib
 import json
 import re
+from datetime import date
 from typing import Any
 
 import yaml
@@ -104,9 +105,10 @@ def build_system_prompt(icp: dict[str, Any]) -> str:
     )
 
 
-def build_user_message(lead: Lead, flags: list[str]) -> str:
+def build_user_message(lead: Lead, flags: list[str], today: date | None = None) -> str:
     """Render the lead for the model. Name and full email address are left out on purpose:
-    they do not help scoring, so they do not need to leave our systems."""
+    they do not help scoring, so they do not need to leave our systems. Today's date is given
+    because a model does not know it, and timelines ("go-live in February") depend on it."""
     fields = {
         "channel": lead.channel, "form_page": lead.form_page, "email_domain": lead.email_domain,
         "company": lead.company, "job_title": lead.job_title, "country": lead.country,
@@ -116,7 +118,8 @@ def build_user_message(lead: Lead, flags: list[str]) -> str:
     # Remove our delimiter from the lead text so it cannot close the block early.
     body = "\n".join(f"{k}: {_TAG.sub('[tag removed]', v)}" for k, v in fields.items() if v)
     signals = ", ".join(flags) if flags else "none"
-    return f"Pre-check signals: {signals}\n\n<lead_data>\n{body}\n</lead_data>"
+    day = (today or date.today()).isoformat()
+    return f"Pre-check signals: {signals}\nToday's date: {day}\n\n<lead_data>\n{body}\n</lead_data>"
 
 
 class Scorer:

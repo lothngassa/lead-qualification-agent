@@ -152,3 +152,30 @@ notée ; `decide()` ne touche jamais au CRM, seul `process()` agit.
 - Le même auteur a écrit les leads, la grille et le prompt. Un score très haut sur ce jeu mesure
   surtout que le modèle applique la grille de façon constante. Sur de vrais leads, attends-toi à
   moins. Le vrai test, c'est 50 leads réels anonymisés d'un client, étiquetés par son équipe.
+
+## La version n8n (`n8n/`)
+
+Même agent, mais construit dans n8n, l'outil d'automatisation que beaucoup de clients utilisent déjà.
+Un client n8n veut voir son outil : c'est pour lui que cette version existe.
+
+- **Rien n'est recopié à la main.** `n8n/build_workflow.py` fabrique le fichier du workflow : il prend le prompt
+  système et le schéma JSON dans `scorer.py`, et le code des nœuds Code dans `n8n/nodes/*.js`. Si tu changes le
+  prompt en Python, tu relances le script et la version n8n suit.
+- **Chaque nœud Code est la traduction d'un module Python** : `normalize_lead.js` vient de `ingest.py`,
+  `prechecks.js` de `prechecks.py`, `lead_for_claude.js` de `build_user_message`, `routing_rules.js` de
+  `routing.py`. Compare-les côte à côte : les mêmes règles, dans le même ordre.
+- **Le score passe par trois nœuds liés** : `Score with Claude` (la chaîne qui envoie le message), `Claude Opus 5.5`
+  (le modèle et son réglage d'effort) et `Score schema` (le schéma que la réponse doit respecter, sinon erreur).
+- **Une erreur ne perd jamais un lead** : `Score with Claude` a une sortie d'erreur reliée à `Scoring failed`, qui
+  envoie le lead à un humain, comme `pipeline.py` le fait en Python.
+- **On répond tout de suite, on agit après** : `Respond with decision` renvoie la décision à l'appelant, puis
+  `Live run?` arrête les requêtes de test avant HubSpot et Slack. C'est ce qui permet d'évaluer les 50 leads sans
+  rien écrire nulle part.
+- **L'évaluation est la même** : `n8n/run_eval_n8n.py` envoie les 50 leads au webhook et note les réponses avec
+  `leadqual.evaluation`, le même code que pour la version Python.
+
+### Le 5e passage à retaper : `n8n/nodes/routing_rules.js`
+
+Retape-le en regardant `routing.py`. Tu dois pouvoir expliquer pourquoi la règle « injection » passe avant la
+règle « confiance », et pourquoi `$('Lead for Claude').itemMatching(i)` est nécessaire : la sortie de la chaîne ne
+contient que la réponse de Claude, il faut aller rechercher le lead d'origine.

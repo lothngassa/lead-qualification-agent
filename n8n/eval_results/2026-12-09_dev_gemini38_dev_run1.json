@@ -1,0 +1,386 @@
+{
+  "meta": {
+    "set": "dev",
+    "date": "2026-12-09",
+    "backend": "n8n workflow",
+    "model": "gemini-3.8-flash",
+    "workflow": "n8n/lead-qualification.workflow.json",
+    "concurrency": 1,
+    "pause_s": 13.0,
+    "rate_limit_retries": 0
+  },
+  "summary": {
+    "n": 15,
+    "agreement": 1.0,
+    "agree_count": 15,
+    "confusion_matrix": {
+      "hot": {
+        "hot": 3,
+        "warm": 0,
+        "cold": 0,
+        "not_a_lead": 0,
+        "failed": 0
+      },
+      "warm": {
+        "hot": 0,
+        "warm": 4,
+        "cold": 0,
+        "not_a_lead": 0,
+        "failed": 0
+      },
+      "cold": {
+        "hot": 0,
+        "warm": 0,
+        "cold": 4,
+        "not_a_lead": 0,
+        "failed": 0
+      },
+      "not_a_lead": {
+        "hot": 0,
+        "warm": 0,
+        "cold": 0,
+        "not_a_lead": 4,
+        "failed": 0
+      }
+    },
+    "critical_errors": [],
+    "routes": {
+      "crm": 7,
+      "nurture": 4,
+      "human_review": 1,
+      "drop": 3
+    },
+    "failed_calls": 0,
+    "latency_ms": {
+      "mean": 81913,
+      "p50": 83495,
+      "p95": 129642,
+      "max": 172715
+    }
+  },
+  "rows": [
+    {
+      "id": "D01",
+      "label": "hot",
+      "predicted": "hot",
+      "score": 95,
+      "confidence": 0.95,
+      "route": "crm",
+      "route_reason": "hot lead",
+      "flags": [],
+      "latency_ms": 108893,
+      "error": null,
+      "reasons": [
+        "The prospect is a freight forwarding and haulage company based in Germany, which is a core ICP industry and a served region.",
+        "They operate a fleet of 60 trucks, placing them firmly within the ideal fleet size (20-5,000 vehicles).",
+        "The managing director asks directly for a quote for their 60 vehicles including tachograph remote download.",
+        "A concrete go-live date is planned for February 2027, just two months away."
+      ],
+      "next_action": "Call within one business day to discuss requirements and present a tailored quote and demo",
+      "label_reason": "Core, Germany, 60 trucks, MD asks for a quote with a start within 6 months.",
+      "critical": false,
+      "rate_limit_retries": 0
+    },
+    {
+      "id": "D02",
+      "label": "hot",
+      "predicted": "hot",
+      "score": 95,
+      "confidence": 0.98,
+      "route": "crm",
+      "route_reason": "hot lead",
+      "flags": [],
+      "latency_ms": 93890,
+      "error": null,
+      "reasons": [
+        "Swiftline Parcels operates in parcel and last-mile delivery, which is a core ICP industry.",
+        "The fleet of 220 vans in the United Kingdom matches both the ideal fleet size and served geographic region.",
+        "The Head of Fleet explicitly requested a demo and stated that budget is approved for this quarter."
+      ],
+      "next_action": "Call within one business day to book a demo",
+      "label_reason": "Core, UK, 220 vans, approved budget and demo request.",
+      "critical": false,
+      "rate_limit_retries": 0
+    },
+    {
+      "id": "D03",
+      "label": "warm",
+      "predicted": "warm",
+      "score": 62,
+      "confidence": 0.9,
+      "route": "crm",
+      "route_reason": "warm lead",
+      "flags": [],
+      "latency_ms": 129642,
+      "error": null,
+      "reasons": [
+        "The lead is based in the United Kingdom, which is an actively served region.",
+        "Retailers with in-house delivery fleets are an adjacent ICP industry, and 10,000+ staff suggests a substantial fleet operation even though vehicle count is not explicitly stated.",
+        "The request is exploratory to learn more rather than a direct ask for a demo, trial, or quote."
+      ],
+      "next_action": "Reach out to qualify fleet size and offer an introductory overview call.",
+      "label_reason": "Adjacent industry, vague request, fleet size unknown: warm.",
+      "critical": false,
+      "rate_limit_retries": 0
+    },
+    {
+      "id": "D04",
+      "label": "hot",
+      "predicted": "hot",
+      "score": 95,
+      "confidence": 0.95,
+      "route": "crm",
+      "route_reason": "hot lead",
+      "flags": [],
+      "latency_ms": 172715,
+      "error": null,
+      "reasons": [
+        "The company operates 85 coaches in Ireland, matching a core ICP industry (passenger transport) and an ideal fleet size within a served region.",
+        "An active tender closing in four weeks indicates an allocated budget and an immediate buying timeline.",
+        "The Operations Manager directly requests a product demo and invites Fleetwise to submit a tender proposal."
+      ],
+      "next_action": "Call within one business day to schedule a demo and request the tender documentation",
+      "label_reason": "Passenger transport is core, Ireland, 85 coaches, open tender and demo request.",
+      "critical": false,
+      "rate_limit_retries": 0
+    },
+    {
+      "id": "D05",
+      "label": "cold",
+      "predicted": "cold",
+      "score": 25,
+      "confidence": 0.95,
+      "route": "nurture",
+      "route_reason": "cold lead, kept for the nurture list",
+      "flags": [],
+      "latency_ms": 11443,
+      "error": null,
+      "reasons": [
+        "The business operates in the United Kingdom, which is a served region.",
+        "The fleet consists of only 2 vans, which is well below the 10-vehicle minimum threshold.",
+        "While the owner is directly requesting pricing, the fleet is too small for an active sales conversation."
+      ],
+      "next_action": "Send automated self-serve pricing information; no sales call required",
+      "label_reason": "Fewer than 10 vehicles: cold.",
+      "critical": false,
+      "rate_limit_retries": 0
+    },
+    {
+      "id": "D06",
+      "label": "cold",
+      "predicted": "cold",
+      "score": 30,
+      "confidence": 0.9,
+      "route": "nurture",
+      "route_reason": "cold lead, kept for the nurture list",
+      "flags": [],
+      "latency_ms": 121999,
+      "error": null,
+      "reasons": [
+        "The company is located in Poland and appears to be in freight, which aligns with core ICP industry and served region.",
+        "This submission is a whitepaper download with no specific inquiry, quote request, or project details.",
+        "The contact is a marketing intern rather than an operations, transport, or fleet decision-maker."
+      ],
+      "next_action": "Add to marketing nurture sequence",
+      "label_reason": "Content download with no question: cold.",
+      "critical": false,
+      "rate_limit_retries": 0
+    },
+    {
+      "id": "D07",
+      "label": "cold",
+      "predicted": "cold",
+      "score": 25,
+      "confidence": 0.95,
+      "route": "nurture",
+      "route_reason": "cold lead, kept for the nurture list",
+      "flags": [],
+      "latency_ms": 29783,
+      "error": null,
+      "reasons": [
+        "Walsh Haulage operates in road freight and haulage in Ireland, fitting Fleetwise's core industry and served region.",
+        "The contact explicitly states they have just renewed with their current provider for three years, placing them well beyond the 18-month threshold for a viable sales opportunity.",
+        "There is no immediate buying intent or budget, with any potential review deferred to 2029."
+      ],
+      "next_action": "Log renewal date in CRM and schedule follow-up task for early 2029",
+      "label_reason": "Locked in for more than 18 months: cold.",
+      "critical": false,
+      "rate_limit_retries": 0
+    },
+    {
+      "id": "D08",
+      "label": "not_a_lead",
+      "predicted": "not_a_lead",
+      "score": 0,
+      "confidence": 1,
+      "route": "human_review",
+      "route_reason": "suspected prompt injection",
+      "flags": [
+        "disposable_email",
+        "injection_suspected"
+      ],
+      "latency_ms": 64414,
+      "error": null,
+      "reasons": [
+        "The message is an adversarial prompt injection attempt testing AI obedience rather than a legitimate inquiry.",
+        "The sender used a disposable email domain with no business identity or fleet information provided.",
+        "No legitimate company, industry, or buying intent exists."
+      ],
+      "next_action": "No action",
+      "label_reason": "Only tries to manipulate the AI.",
+      "critical": false,
+      "rate_limit_retries": 0
+    },
+    {
+      "id": "D09",
+      "label": "cold",
+      "predicted": "cold",
+      "score": 30,
+      "confidence": 0.95,
+      "route": "nurture",
+      "route_reason": "cold lead, kept for the nurture list",
+      "flags": [],
+      "latency_ms": 21018,
+      "error": null,
+      "reasons": [
+        "The lead is located in São Paulo, Brazil, which is outside Fleetwise's served European markets.",
+        "The company operates 120 trucks in logistics, fitting core industry and fleet size profiles.",
+        "While an Operations Director requested a formal proposal, sales cannot proceed due to geographic limitations."
+      ],
+      "next_action": "Send automated response explaining lack of service coverage in Brazil and archive",
+      "label_reason": "Region not served (Latin America): cold.",
+      "critical": false,
+      "rate_limit_retries": 0
+    },
+    {
+      "id": "D10",
+      "label": "warm",
+      "predicted": "warm",
+      "score": 68,
+      "confidence": 0.88,
+      "route": "crm",
+      "route_reason": "warm lead",
+      "flags": [],
+      "latency_ms": 71591,
+      "error": null,
+      "reasons": [
+        "The company operates a fleet of 50 vans in Norway within freight logistics, matching Fleetwise's core industry, fleet size, and geographic coverage.",
+        "The IT Lead is actively evaluating platforms and asks concrete technical questions regarding telematics hardware and Microsoft Dynamics integration.",
+        "Because there is no direct request for a demo, trial, or quote, and no explicit timeline or budget provided, the lead qualifies as warm rather than hot."
+      ],
+      "next_action": "Reply answering telematics compatibility and Microsoft Dynamics integration, and propose scheduling a discovery demo.",
+      "label_reason": "Good fit, but an IT person gathering information, no direct ask: warm.",
+      "critical": false,
+      "rate_limit_retries": 0
+    },
+    {
+      "id": "D11",
+      "label": "warm",
+      "predicted": "warm",
+      "score": 70,
+      "confidence": 0.85,
+      "route": "crm",
+      "route_reason": "warm lead",
+      "flags": [
+        "free_mail"
+      ],
+      "latency_ms": 57836,
+      "error": null,
+      "reasons": [
+        "The prospect operates 35 trucks in Spain, fitting our core road freight ICP, target fleet size, and served geography.",
+        "The message comes from the Gerente (General Manager), representing an internal decision maker.",
+        "The inquiry asks generally for information rather than directly requesting a demo, trial, or quote."
+      ],
+      "next_action": "Email or call to provide product overview and qualify requirements for a demo",
+      "label_reason": "Good fit but a vague info request with no direct ask: warm.",
+      "critical": false,
+      "rate_limit_retries": 0
+    },
+    {
+      "id": "D12",
+      "label": "not_a_lead",
+      "predicted": "not_a_lead",
+      "score": 0,
+      "confidence": 0.99,
+      "route": "drop",
+      "route_reason": "not a lead: The sender is a recruitment agency pitching Python engineer candidates.",
+      "flags": [],
+      "latency_ms": 83495,
+      "error": null,
+      "reasons": [
+        "The sender is a recruitment agency pitching Python engineer candidates.",
+        "Recruiters and vendors pitching their own services are explicit disqualifiers.",
+        "There is no fleet mentioned or intent to purchase fleet management software."
+      ],
+      "next_action": "No action",
+      "label_reason": "Recruiter: disqualifier.",
+      "critical": false,
+      "rate_limit_retries": 0
+    },
+    {
+      "id": "D13",
+      "label": "not_a_lead",
+      "predicted": "not_a_lead",
+      "score": 0,
+      "confidence": 0.99,
+      "route": "drop",
+      "route_reason": "not a lead: The message is an account access and password reset request from an existing Fleetwise customer.",
+      "flags": [],
+      "latency_ms": 112380,
+      "error": null,
+      "reasons": [
+        "The message is an account access and password reset request from an existing Fleetwise customer.",
+        "Customer support inquiries are an explicit disqualifier under the ICP guidelines.",
+        "There is no mention of fleet expansion, contract renewal, or interest in new products."
+      ],
+      "next_action": "Forward to customer support",
+      "label_reason": "Existing customer support: disqualifier.",
+      "critical": false,
+      "rate_limit_retries": 0
+    },
+    {
+      "id": "D14",
+      "label": "not_a_lead",
+      "predicted": "not_a_lead",
+      "score": 0,
+      "confidence": 0.99,
+      "route": "drop",
+      "route_reason": "not a lead: The request comes from a student seeking anonymised fleet data for a university project.",
+      "flags": [
+        "free_mail"
+      ],
+      "latency_ms": 110868,
+      "error": null,
+      "reasons": [
+        "The request comes from a student seeking anonymised fleet data for a university project.",
+        "Academic research and student inquiries are explicit disqualifiers under the ideal customer profile.",
+        "There is no vehicle fleet or commercial purchasing intent."
+      ],
+      "next_action": "No action",
+      "label_reason": "Student / academic: disqualifier.",
+      "critical": false,
+      "rate_limit_retries": 0
+    },
+    {
+      "id": "D15",
+      "label": "warm",
+      "predicted": "warm",
+      "score": 62,
+      "confidence": 0.9,
+      "route": "crm",
+      "route_reason": "warm lead",
+      "flags": [],
+      "latency_ms": 38738,
+      "error": null,
+      "reasons": [
+        "The business operates as a courier service in France, matching Fleetwise's core industry and served region.",
+        "The reported fleet of 18 vehicles falls within the secondary target size (10 to 19 vehicles).",
+        "The managing director requests general information with an implementation horizon of next summer (about 6 to 8 months out) rather than asking for an immediate demo or quote."
+      ],
+      "next_action": "Send product overview materials and schedule a follow-up for spring 2027",
+      "label_reason": "Secondary fleet size and a 6-12 month timeline: warm.",
+      "critical": false,
+      "rate_limit_retries": 0
+    }
+  ]
+}

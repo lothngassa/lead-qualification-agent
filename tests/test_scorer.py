@@ -35,6 +35,14 @@ def test_user_message_keeps_pii_out_and_neutralises_delimiters():
     assert text.startswith("Pre-check signals: free_mail")
 
 
+def test_user_message_gives_todays_date():
+    from datetime import date
+
+    lead = ingest_form({"company": "Acme", "message": "Go-live in February"})
+    text = build_user_message(lead, [], today=date(2026, 12, 9))
+    assert "Today's date: 2026-12-09" in text
+
+
 def test_system_prompt_contains_icp_and_security_rule(icp):
     scorer = Scorer(FakeBackend(), icp)
     assert "Fleetwise" in scorer.system_prompt
