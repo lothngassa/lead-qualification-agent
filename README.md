@@ -140,7 +140,7 @@ scored by the model. Full reports, with every lead and every reason, are in `eva
 
 The same agent runs as an n8n workflow, built from this code (same prompt, schema and rules):
 48/50 and 49/50 on the same test set with Gemini 3.8 Flash, 0 critical errors. See [n8n/](n8n/),
-and [watch it qualify three leads live](n8n/demo/n8n-demo.mp4) (65 seconds).
+and [watch it qualify three leads live](https://cdn.jsdelivr.net/gh/lothngassa/lead-qualification-agent@01069cb/n8n/demo/n8n-demo.mp4) (65 seconds).
 
 ## Design decisions
 

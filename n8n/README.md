@@ -4,12 +4,12 @@ The Python agent in this repository also exists as an n8n workflow, for teams th
 automations in n8n. Both versions use the same system prompt, the same JSON schema and the same
 routing rules, and both are measured on the same 50 labelled leads.
 
-[![Three live runs of the workflow in n8n, 65 seconds](demo/preview.webp)](demo/n8n-demo.mp4)
+[![Three live runs of the workflow in n8n, 65 seconds](demo/preview.webp)](https://cdn.jsdelivr.net/gh/lothngassa/lead-qualification-agent@01069cb/n8n/demo/n8n-demo.mp4)
 
-**[Watch the 65-second demo](demo/n8n-demo.mp4)**: three live runs recorded in n8n. A hot lead goes
+**[Watch the 65-second demo](https://cdn.jsdelivr.net/gh/lothngassa/lead-qualification-agent@01069cb/n8n/demo/n8n-demo.mp4)**: three live runs recorded in n8n. A hot lead goes
 to sales in 5.9 s, an email that tries to give the AI orders goes to a person, and spam is dropped
 in 0.3 s without a model call. Titles and captions were added; the canvas, the timings and the
-decisions are the real ones.
+decisions are the real ones. The file is also in [demo/](demo/).
 
 ![The workflow in n8n after a live run: the green path is the one a hot lead took](canvas.png)
 
