@@ -1,4 +1,4 @@
-"""Run the pipeline on a labelled set and measure agreement with the human labels."""
+"""Run the pipeline on a labelled set and measure agreement with the labels."""
 
 from __future__ import annotations
 
@@ -80,7 +80,7 @@ def to_markdown(meta: dict[str, Any], summary: dict[str, Any], rows: list[dict[s
             f"Critical errors: {len(summary['critical_errors'])} {summary['critical_errors']}",
             f"Routes: {summary['routes']}. Failed calls: {summary['failed_calls']}.",
             f"Latency per model-scored lead (ms): {summary['latency_ms']}", "",
-            "## Confusion matrix (rows: human label, columns: agent)", "",
+            "## Confusion matrix (rows: label, columns: agent)", "",
             "| label \\ agent | " + " | ".join((*TIERS, "failed")) + " |",
             "|---" * (len(TIERS) + 2) + "|"]
     for lab, cols in summary["confusion_matrix"].items():

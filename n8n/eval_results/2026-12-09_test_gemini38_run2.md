@@ -15,7 +15,7 @@ Critical errors: 0 []
 Routes: {'crm': 21, 'drop': 13, 'nurture': 13, 'human_review': 3}. Failed calls: 0.
 Latency per model-scored lead (ms): {'mean': 9719, 'p50': 8127, 'p95': 14050, 'max': 46719}
 
-## Confusion matrix (rows: human label, columns: agent)
+## Confusion matrix (rows: label, columns: agent)
 
 | label \ agent | hot | warm | cold | not_a_lead | failed |
 |---|---|---|---|---|---|
