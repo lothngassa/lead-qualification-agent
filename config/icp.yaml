@@ -1,0 +1,82 @@
+# Ideal customer profile (ICP) for the fictional client "Fleetwise".
+# This file is the only thing to edit when adapting the agent to a new client.
+# It is rendered as-is into the system prompt, so write it for a smart reader:
+# plain words, concrete thresholds, no internal jargon.
+
+company: Fleetwise
+product: >
+  Fleetwise is a SaaS fleet-management platform: live GPS tracking, route optimisation,
+  maintenance scheduling, fuel and EV-charging management, and driver-hours / tachograph
+  compliance. Priced per vehicle per month (about 25-40 EUR). Sold to companies that run
+  their own vehicle fleets.
+
+industries:
+  core:
+    - road freight and haulage
+    - logistics, 3PL and freight forwarding (with own trucks)
+    - parcel, courier and last-mile delivery
+    - food and beverage distribution
+    - waste management and municipal services
+    - passenger transport (coach and bus operators)
+    - field services with van fleets (HVAC, utilities, telecoms, facility maintenance)
+  adjacent:  # can buy, but the product fit is weaker
+    - construction (vehicles plus machinery)
+    - home care and healthcare services with car fleets
+    - retail or wholesale with an in-house delivery fleet
+    - public sector fleets (cities, regions)
+  outside:
+    - taxi and ride-hailing
+    - driving schools
+    - agriculture
+    - private individuals and families
+
+company_size:
+  ideal_fleet: 20 to 5000 vehicles (trucks, vans, buses, service cars)
+  secondary_fleet: 10 to 19 vehicles (can buy, small deal)
+  too_small: fewer than 10 vehicles
+  note: Fleet size matters more than employee count. Unknown size is not a disqualifier.
+
+regions:
+  served:
+    - United Kingdom
+    - Ireland
+    - France
+    - Germany
+    - Austria
+    - Switzerland
+    - Belgium
+    - Netherlands
+    - Luxembourg
+    - Spain
+    - Portugal
+    - Italy
+    - Poland
+    - Denmark
+    - Sweden
+    - Norway
+    - Finland
+  not_served: everything else (North America, Latin America, Middle East, Africa, Asia-Pacific)
+
+budget_signals:
+  - an approved or allocated budget
+  - an RFP, tender or formal vendor shortlist
+  - a contract with the current provider ending within 6 months
+  - a request for a quote or pricing for a stated number of vehicles
+  - a go-live date within 6 months
+
+buying_intent_signals:
+  - asks for a demo, a trial, a quote or pricing
+  - names a concrete problem the product solves (compliance, fuel cost, EV transition, theft, routing)
+  - compares vendors or is replacing a current tool
+  - writer is a decision maker or influencer (fleet manager, transport or operations manager, COO, CFO, procurement)
+  - a timeline within 12 months
+
+disqualifiers:  # any of these makes the message not a sales lead
+  - students, academic research or thesis interviews
+  - job applications and recruiters
+  - vendors, agencies or partners pitching their own services
+  - competitors or people collecting pricing for a competitor
+  - existing Fleetwise customers asking for support, billing help or account access
+  - market analysts or journalists asking for briefings
+  - private individuals tracking personal or family vehicles
+  - spam, test submissions, empty or meaningless messages
